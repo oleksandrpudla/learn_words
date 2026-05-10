@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>NeuroCard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+
+<div class="overlay" id="overlay" onclick="toggleMobileSidebar()"></div>
+<button class="mobile-nav-toggle" onclick="toggleMobileSidebar()">☰</button>
+
+<div class="sidebar glass" id="sidebar">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+    <h2 style="margin:0; color: var(--primary);">NeuroCard</h2>
+    <button style="background:none; border:none; font-size:1.5rem; cursor:pointer;" onclick="toggleTheme()">🌓</button>
+  </div>
+  <input type="text" class="choice-btn" id="libSearch" placeholder="Пошук модуля..." style="width:100%; margin-bottom:15px; text-align:left;" oninput="renderLibrary()"/>
+  <button class="btn-main" onclick="createNewFolder()">+ Нова папка</button>
+  <div id="library-tree" style="margin-top:20px;"></div>
+</div>
+
+<div class="main-content">
+  <div id="editor-screen" class="container">
+    <div id="editor-ui" class="hidden">
+      <h2 id="current-module-name">Модуль</h2>
+      <textarea id="txtContent" placeholder="слово - переклад * (зірочка необов'язкова)"></textarea>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <button class="btn-main" onclick="startWavesStudy(false)">🌊 Хвилі (Все)</button>
+        <button class="btn-main" onclick="startWavesStudy(true)">⭐ Хвилі (*)</button>
+        <button class="btn-main" style="background:#6366f1" onclick="startCardsOnly(false)">🃏 Картки</button>
+        <button class="btn-main" style="background:#6366f1" onclick="startCardsOnly(true)">⭐ Картки (*)</button>
+      </div>
+    </div>
+    <div id="empty-state" style="text-align:center; margin-top:30vh; opacity:0.5;">
+      <h1>📚</h1>
+      <p>Оберіть або створіть модуль</p>
+    </div>
+  </div>
+
+  <div id="waves-screen" class="container hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <button onclick="exitStudy()" style="background:none; border:none; color:var(--primary); font-weight:bold; cursor:pointer;">← ВИХІД</button>
+      <b id="wave-title">Хвиля 1</b>
+      <span id="queue-count">0/0</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    
+    <div class="flashcard glass">
+      <div id="mode-tag" class="mode-tag">ТЕСТ</div>
+      <button class="card-star-btn" id="wave-star-btn" onclick="toggleStarDuringStudy('wave')">★</button>
+      <h1 id="q-text" style="font-size:2.2rem; margin-bottom:30px;">Завантаження...</h1>
+      
+      <div id="choices-area" class="choices"></div>
+
+      <div id="write-area" class="hidden" style="width: 100%;">
+        <input type="text" id="answer-input" class="choice-btn" style="width: 100%; text-align: center; font-size: 1.4rem; border-bottom: 2px solid var(--primary); margin-bottom: 15px;" placeholder="Введіть відповідь..." autocomplete="off">
+        <button class="btn-main" onclick="checkWrite()">Перевірити</button>
+      </div>
+
+      <div id="error-feedback" class="hidden">
+        <div style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 5px;">Правильно:</div>
+        <h2 id="correct-answer-display" style="color:var(--success); margin-bottom: 20px;"></h2>
+        <button class="btn-main" onclick="renderWaveCard()">Далі</button>
+      </div>
+    </div>
+
+    <div class="glass" style="margin-top: 20px; padding: 15px;">
+      <div style="font-size: 0.8rem; font-weight: 800; opacity: 0.6; margin-bottom: 10px;">ТРЕКЕР СЛІВ ХВИЛІ:</div>
+      <div id="tracker-list"></div>
+    </div>
+  </div>
+
+  <div id="cards-screen" class="container hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <button onclick="exitStudy()" style="background:none; border:none; color:var(--primary); font-weight:bold; cursor:pointer;">← ВИХІД</button>
+      <b id="card-counter">1 / 10</b>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="card-progress-fill"></div></div>
+    <div class="flashcard glass" onclick="flipCard()" style="cursor:pointer;">
+      <button class="card-star-btn" id="card-star-btn" onclick="toggleStarDuringStudy('card', event)">★</button>
+      <div id="card-front"><h1>Front</h1></div>
+      <div id="card-back" class="hidden"><h1 style="color:var(--primary);">Back</h1></div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-top:20px;">
+      <button class="btn-main" style="background:var(--error)" onclick="rateCard(false)">Не знаю</button>
+      <button class="btn-main" style="background:var(--success)" onclick="rateCard(true)">Знаю</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
